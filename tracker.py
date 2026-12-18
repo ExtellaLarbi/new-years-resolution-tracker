@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 # New Year's Resolution Tracker
 #
 # My plan:
@@ -9,6 +11,7 @@
 #
 # Bonus goal: Add an interactive menu for tracking habits.
 
+######### LEVEL ONE ######################
 def days_done(checkins, resolution):
     unique_days = set()
 
@@ -17,3 +20,48 @@ def days_done(checkins, resolution):
             unique_days.add(date)
 
     return len(unique_days)
+
+##########  LEVEL TWO #######################
+
+def daily_streaks(checkins, resolution, today):
+    dates = set()
+
+    for day, habit in checkins:
+        if habit == resolution:
+            dates.add(date.fromisoformat(day))
+
+    if not dates:git add tracker.py
+git commit -m "Complete Level 2 daily streaks"
+git push
+        return (0, 0)
+
+    sorted_dates = sorted(dates)
+
+    longest = 1
+    streak = 1
+
+    for i in range(1, len(sorted_dates)):
+        if sorted_dates[i] - sorted_dates[i - 1] == timedelta(days=1):
+            streak += 1
+        else:
+            streak = 1
+
+        longest = max(longest, streak)
+
+    today_date = date.fromisoformat(today)
+    yesterday = today_date - timedelta(days=1)
+
+    current = 0
+
+    if today_date in dates:
+        check_date = today_date
+    elif yesterday in dates:
+        check_date = yesterday
+    else:
+        return (longest, 0)
+
+    while check_date in dates:
+        current += 1
+        check_date -= timedelta(days=1)
+
+    return (longest, current)
