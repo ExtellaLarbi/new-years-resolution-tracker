@@ -102,3 +102,51 @@ def freeze_streaks(checkins, resolution, today):
         check_date += timedelta(days=1)
 
     return (longest, current)
+
+######## LEVEL FOUR ###########
+
+def weekly_streaks(checkins, resolution, per_week, today):
+    dates = set()
+
+    for day, habit in checkins:
+        if habit == resolution:
+            dates.add(date.fromisoformat(day))
+
+    if not dates:
+        return (0, 0)
+
+    today_date = date.fromisoformat(today)
+
+    # Finds Monday of the first week
+    first_day = min(dates)
+    first_monday = first_day - timedelta(days=first_day.weekday())
+
+    # Finds Monday of the current week
+    current_monday = today_date - timedelta(days=today_date.weekday())
+
+    longest = 0
+    streak = 0
+    week_start = first_monday
+
+    while week_start <= current_monday:
+
+        week_end = week_start + timedelta(days=6)
+
+        days_done = 0
+
+        for day in dates:
+            if week_start <= day <= week_end:
+                days_done += 1
+
+        if days_done >= per_week:
+            streak += 1
+            longest = max(longest, streak)
+
+        elif week_start != current_monday:
+            streak = 0
+
+        week_start += timedelta(days=7)
+
+    return (longest, streak)
+
+
