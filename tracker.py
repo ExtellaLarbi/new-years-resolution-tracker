@@ -30,9 +30,7 @@ def daily_streaks(checkins, resolution, today):
         if habit == resolution:
             dates.add(date.fromisoformat(day))
 
-    if not dates:git add tracker.py
-git commit -m "Complete Level 2 daily streaks"
-git push
+    if not dates:
         return (0, 0)
 
     sorted_dates = sorted(dates)
@@ -63,5 +61,44 @@ git push
     while check_date in dates:
         current += 1
         check_date -= timedelta(days=1)
+
+    return (longest, current)
+
+########## LEVEL THREE ###############
+def freeze_streaks(checkins, resolution, today):
+    dates = set()
+
+    for day, habit in checkins:
+        if habit == resolution:
+            dates.add(date.fromisoformat(day))
+
+    if not dates:
+        return (0, 0)
+
+    today_date = date.fromisoformat(today)
+    check_date = min(dates)
+
+    longest = 0
+    current = 0
+    frozen_months = set()
+
+    while check_date <= today_date:
+
+        if check_date in dates:
+            current += 1
+            longest = max(longest, current)
+
+        elif check_date == today_date:
+            pass
+
+        else:
+            month = (check_date.year, check_date.month)
+
+            if month not in frozen_months:
+                frozen_months.add(month)
+            else:
+                current = 0
+
+        check_date += timedelta(days=1)
 
     return (longest, current)
